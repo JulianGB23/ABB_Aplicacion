@@ -1,47 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.canvas.Canvas?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-
-<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.example.abb_aplicacion.ArbolController">
+<BorderPane xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.abb_aplicacion.ArbolController">
 
     <!-- Zona superior: entrada de datos -->
     <top>
-        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
-            <TextField fx:id="txtDato" promptText="Ingrese número"/>
-            <Button text="Agregar" onAction="#agregarDato"/>
-            <Button text="Eliminar" onAction="#eliminarDato"/>
-            <Button text="Borrar Árbol" onAction="#borrarArbol"/>
+        <HBox alignment="CENTER" spacing="10" style="-fx-padding: 10; -fx-background-color: #d6dcfd;">
+            <TextField fx:id="txtDato" prefHeight="25.0" prefWidth="279.0" promptText="Ingrese número" style="-fx-background-color: white;" />
+            <Button onAction="#agregarDato" style="-fx-background-color: #5e17eb;" text="Agregar" textFill="WHITE">
+            <font>
+               <Font name="Bookman Old Style Bold" size="12.0" />
+            </font></Button>
+            <Button onAction="#eliminarDato" style="-fx-background-color: #5e17eb;" text="Eliminar" textFill="WHITE">
+            <font>
+               <Font name="Bookman Old Style Bold" size="12.0" />
+            </font></Button>
+            <Button onAction="#borrarArbol" style="-fx-background-color: #5e17eb;" text="Borrar Árbol" textFill="WHITE">
+            <font>
+               <Font name="Bookman Old Style Bold" size="12.0" />
+            </font></Button>
         </HBox>
     </top>
 
     <!-- Zona central: dibujo del árbol -->
     <center>
-        <Canvas fx:id="canvas" width="900" height="400"/>
+        <Canvas fx:id="canvas" height="400" style="-fx-background-color: white;" width="900" />
     </center>
 
     <!-- Zona inferior: recorridos y propiedades -->
     <bottom>
-        <VBox spacing="10" style="-fx-padding: 10;">
-            <HBox spacing="10" alignment="CENTER">
-                <Button text="InOrden" onAction="#recorridoInOrden"/>
-                <Button text="PreOrden" onAction="#recorridoPreOrden"/>
-                <Button text="PostOrden" onAction="#recorridoPostOrden"/>
-                <Button text="Amplitud" onAction="#recorridoAmplitud"/>
+        <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #d6dcfd;">
+            <HBox alignment="CENTER" spacing="10">
+                <Button onAction="#recorridoInOrden" prefHeight="25.0" prefWidth="70.0" style="-fx-background-color: #5e17eb;" text="InOrden" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
+                <Button onAction="#recorridoPreOrden" prefHeight="24.0" prefWidth="77.0" style="-fx-background-color: #5e17eb;" text="PreOrden" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
+                <Button onAction="#recorridoPostOrden" prefHeight="25.0" prefWidth="85.0" style="-fx-background-color: #5e17eb;" text="PostOrden" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
+                <Button onAction="#recorridoAmplitud" prefHeight="24.0" prefWidth="79.0" style="-fx-background-color: #5e17eb;" text="Amplitud" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
             </HBox>
 
-            <HBox spacing="10" alignment="CENTER">
-                <Button text="Altura" onAction="#mostrarAltura"/>
-                <Button text="Peso" onAction="#mostrarPeso"/>
-                <Button text="Hojas" onAction="#mostrarHojas"/>
-                <Button text="Mayor" onAction="#mostrarMayor"/>
-                <Button text="Menor" onAction="#mostrarMenor"/>
+            <HBox alignment="CENTER" spacing="10">
+                <Button onAction="#mostrarAltura" prefHeight="25.0" prefWidth="70.0" style="-fx-background-color: #5e17eb;" text="Altura" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
+                <Button onAction="#mostrarPeso" prefHeight="25.0" prefWidth="70.0" style="-fx-background-color: #5e17eb;" text="Peso" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
+                <Button onAction="#mostrarHojas" prefWidth="70.0" style="-fx-background-color: #5e17eb;" text="Hojas" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
+                <Button onAction="#mostrarMayor" prefHeight="25.0" prefWidth="70.0" style="-fx-background-color: #5e17eb;" text="Mayor" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
+                <Button onAction="#mostrarMenor" prefHeight="25.0" prefWidth="70.0" style="-fx-background-color: #5e17eb;" text="Menor" textFill="WHITE">
+               <font>
+                  <Font name="Bookman Old Style Bold" size="12.0" />
+               </font></Button>
             </HBox>
 
-            <TextArea fx:id="txtResultado" prefRowCount="4" wrapText="true" />
+            <TextArea fx:id="txtResultado" prefRowCount="4" style="-fx-background-color: white;" wrapText="true" />
         </VBox>
     </bottom>
 </BorderPane>
