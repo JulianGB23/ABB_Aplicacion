@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.abb_aplicacion.ArbolController">
+
+    <!-- Zona superior: entrada de datos -->
+    <top>
+        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <TextField fx:id="txtDato" promptText="Ingrese número"/>
+            <Button text="Agregar" onAction="#agregarDato"/>
+            <Button text="Eliminar" onAction="#eliminarDato"/>
+            <Button text="Borrar Árbol" onAction="#borrarArbol"/>
+        </HBox>
+    </top>
+
+    <!-- Zona central: dibujo del árbol -->
+    <center>
+        <Canvas fx:id="canvas" width="900" height="400"/>
+    </center>
+
+    <!-- Zona inferior: recorridos y propiedades -->
+    <bottom>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="InOrden" onAction="#recorridoInOrden"/>
+                <Button text="PreOrden" onAction="#recorridoPreOrden"/>
+                <Button text="PostOrden" onAction="#recorridoPostOrden"/>
+                <Button text="Amplitud" onAction="#recorridoAmplitud"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Altura" onAction="#mostrarAltura"/>
+                <Button text="Peso" onAction="#mostrarPeso"/>
+                <Button text="Hojas" onAction="#mostrarHojas"/>
+                <Button text="Mayor" onAction="#mostrarMayor"/>
+                <Button text="Menor" onAction="#mostrarMenor"/>
+            </HBox>
+
+            <TextArea fx:id="txtResultado" prefRowCount="4" wrapText="true" />
+        </VBox>
+    </bottom>
+</BorderPane>
